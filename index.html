@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous" />
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM"
+    crossorigin="anonymous"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/sweetalert/2.1.0/sweetalert.min.js"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="./Home.css">
+  <title>Task Manager</title>
+</head>
+
+<body>
+
+
+
+  <div class="sidebar d-none d-md-block">
+    <div class="empcontent">
+      <div class="empi">
+        <i class="bi bi-person-circle"></i>
+        <!-- <img src="../img/img1.jpg" class="rounded-pill" height="50" width="50" alt=""> -->
+      </div>
+      <div class="employee">
+        <h4>Arun Prasath</h4>
+        <p>Software Developer</p>
+      </div>
+    </div>
+    <div class="container sidebarmenus">
+      <a href="#" class="btn text-light home-btn">
+        <i class="bi bi-house-door-fill me-2 fs-5"></i> Home
+      </a>
+      <div class="dropdown">
+        <button class="btn taskbutton text-light dropdown-toggle" type="button" id="dropdownMenuButton1"
+          data-bs-toggle="dropdown" aria-expanded="false">
+          <i class="bi bi-list-task me-2 fs-5"></i> Task
+        </button>
+        <ul class="dropdown-menu" aria-labelledby="dropdownMenuButton1">
+          <li><a class="dropdown-item" href="../Task1/Landingpage.html">Atelier Studio</a></li>
+          <li><a class="dropdown-item" href="../Task2/Home.html">Task Manager</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <nav class="navbar navbar-dark d-md-none">
+    <div class="container-fluid">
+      <button class="btn menubtn" data-bs-toggle="offcanvas" data-bs-target="#mobileSidebar">
+        ☰ Menu
+      </button>
+      <span class="navbar-brand">Task Manager</span>
+    </div>
+  </nav>
+
+  <div class="offcanvas offcanvas-start offnav" id="mobileSidebar">
+    <div class="offcanvas-header">
+      <h4>Menu</h4>
+      <button class="btn-close btn-close-white" data-bs-dismiss="offcanvas"></button>
+    </div>
+    <div class="offcanvas-body">
+      <a href="#" class="btn text-light offtask ">
+        <i class="bi bi-house-door-fill me-2 fs-5"></i> Home
+      </a>
+      <div class="dropdown">
+        <button class="btn offtask  text-light dropdown-toggle" type="button" id="dropdownMenuButton1"
+          data-bs-toggle="dropdown" aria-expanded="false">
+          <i class="bi bi-list-task fs-5"></i> Task
+        </button>
+        <ul class="dropdown-menu" aria-labelledby="dropdownMenuButton1">
+          <li><a class="dropdown-item" href="../Task1/Landingpage.html">Atelier Studio</a></li>
+          <li><a class="dropdown-item" href="../Task2/Home.html">Task Manager</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+
+  <div class="content">
+    <div class="empi">
+      <i class="bi bi-person-circle"></i>
+    </div>
+    <div class="employee">
+      <h4>Arun Prasath</h4>
+      <p>Software Developer</p>
+    </div>
+  </div>
+
+
+  <nav class="navbar navbar-expand-lg navbar-light bg-light navcontent">
+    <div class="container-md navbrand">
+      <a class="navbar-brand" href="#">Task Manager</a>
+    </div>
+  </nav>
+
+  <div class="card p-4 mb-4 content0">
+    <div class="row g-3">
+      <div class="col-md-4">
+        <input type="text" id="title" class="form-control inputtag" placeholder="Task Title">
+        <p id="titlerror" class="errormsg"></p>
+      </div>
+      <div class="col-md-3">
+        <select id="priority" class="form-select inputtag">
+          <option value="Low">Low</option>
+          <option value="Medium">Medium</option>
+          <option value="High">High</option>
+        </select>
+      </div>
+      <div class="col-md-3">
+        <input type="number" id="days" class="form-control inputtag" placeholder="Due Days">
+        <p id="dayerror" class="errormsg"></p>
+      </div>
+      <div class="col-md-2">
+        <button class="btn addbtn w-100" onclick="addTask()">Add Task</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="container content1">
+    <div class="dropdown">
+      <a class="btn filterbtn dropdown-toggle" href="#" role="button" id="dropdownMenuLink" data-bs-toggle="dropdown"
+        aria-expanded="false">
+        <i class="bi bi-funnel-fill"></i> Filter
+      </a>
+      <ul class="dropdown-menu" aria-labelledby="dropdownMenuLink">
+        <li><a class="dropdown-item" href="#" onclick="filter('all')">All</a></li>
+        <li><a class="dropdown-item" href="#" onclick="filter('completed')">Completed</a></li>
+        <li><a class="dropdown-item" href="#" onclick="filter('pending')">Pending</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="container content2">
+    <table class="table table-bordered text-center mt-4">
+      <thead class="tablehead">
+        <tr>
+          <th>S.no</th>
+          <th>Title</th>
+          <th>Priority</th>
+          <th>Due Days</th>
+          <th>Status</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody id="taskList" class="tablebody">
+      </tbody>
+    </table>
+  </div>
+
+  <div id="customAlert" class="custom-alert">
+    <div id="alertBox" class="custom-alert-box">
+      <span id="alertMsg"></span>
+    </div>
+  </div>
+
+  <div id="confirmBox" class="confirm-box">
+    <div class="confirm-content">
+      <p id="confirmMsg">Are you sure?</p>
+      <div class="confirm-buttons">
+        <button id="yesBtn" class="yes-btn">Yes</button>
+        <button id="noBtn" class="no-btn">No</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="./Home.js"></script>
+</body>
+
+</html>
